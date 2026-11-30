@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import modules from "./Menu.module.css";
 import { checkAuth, logout } from "../../api/auth.js";
+import UnderlineLink from "../UnderlineLink/UnderlineLink.jsx";
 
 const ignoreError = () => {}
 
@@ -49,7 +50,7 @@ function Menu({setError = ignoreError}) {
       <h2 className={modules.header}>FutureTech Minecraft</h2>
       <nav className={modules.navigation}>
         {pages.map((p) => (
-          <Link key={p.text} to={p.url} className={`${modules.link} ${p.url === location.pathname ? modules.checked : ""}`}>{p.text}</Link>
+          <UnderlineLink key={p.text} to={p.url} className={`${modules.link} ${p.url === location.pathname ? modules.checked : ""}`}>{p.text}</UnderlineLink>
         ))}
       </nav>
       {isLoggedIn && <button className={modules.logout} type="button" onClick={logoutSubmit}>Выйти</button>}

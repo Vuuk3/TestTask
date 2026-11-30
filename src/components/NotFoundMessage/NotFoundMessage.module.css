@@ -1,0 +1,11 @@
+.container {
+  padding: var(--space-3);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-border-radius);
+}
+
+.container h1 {
+  margin-top: 0;
+}
