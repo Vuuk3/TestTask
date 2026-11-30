@@ -11,27 +11,7 @@
 }
 
 .back-link {
-  display: inline-block;
-  position: relative;
   margin-bottom: var(--space-2);
-  color: var(--color-info);
-  text-decoration: none;
-}
-
-.back-link::after,
-.more::after {
-  display: block;
-  position: absolute;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--color-info);
-  content: "";
-  transition: width var(--transition-duration) ease-out;
-}
-
-.back-link:hover::after {
-  width: 100%;
 }
 
 .details {
