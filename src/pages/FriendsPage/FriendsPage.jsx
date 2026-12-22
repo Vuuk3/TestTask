@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { addFriend, deleteFriend, getFriends } from "../../api/friends.js";
 import DeleteModal from "../../components/DeleteModal/DeleteModal.jsx";
 import FriendCard from "../../components/FriendCard/FriendCard.jsx";
@@ -8,6 +8,7 @@ import modules from "./FriendsPage.module.css";
 
 function FriendsPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [friendsList, setFriendsList] = useState([])
   const [username, setUsername] = useState("")
   const [formError, setFormError] = useState("")
@@ -23,7 +24,7 @@ function FriendsPage() {
       })
       .catch((requestError) => {
         if (requestError.response?.status === 401) {
-          navigate("/login")
+          navigate("/login", { replace: true, state: { from: location } })
         } else {
           setError(true)
         }
@@ -31,7 +32,7 @@ function FriendsPage() {
       .finally(() => {
         setIsLoading(false)
       })
-  }, [navigate])
+  }, [navigate, location])
 
   const addFriendSubmit = async (event) => {
     event.preventDefault()

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { deleteSkin, getProfile, getSkin, updateProfile, updateSkin } from "../../api/profile.js";
 import Menu from "../../components/Menu/Menu";
 import { capes } from "../../data/profile.js";
@@ -7,6 +7,7 @@ import modules from "./ProfilePage.module.css";
 
 function ProfilePage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState(false)
   const [formData, setFormData] = useState(null)
@@ -30,7 +31,7 @@ function ProfilePage() {
       })
       .catch((requestError) => {
         if (requestError.response?.status === 401) {
-          navigate("/login")
+          navigate("/login", { replace: true, state: { from: location } })
         } else {
           setError(true)
         }
@@ -38,7 +39,7 @@ function ProfilePage() {
       .finally(() => {
         setIsLoading(false)
       })
-  }, [navigate])
+  }, [navigate, location])
 
   useEffect(() => {
     return () => {
