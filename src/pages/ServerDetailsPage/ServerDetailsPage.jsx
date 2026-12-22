@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import Menu from "../../components/Menu/Menu";
 import NotFoundMessage from "../../components/NotFoundMessage/NotFoundMessage.jsx";
+import UnderlineLink from "../../components/UnderlineLink/UnderlineLink.jsx";
 import { getServerById } from "../../api/server.js";
 import modules from "./ServerDetailsPage.module.css";
 
@@ -76,7 +77,7 @@ function ServerDetailsPage() {
 
   return <main className={modules.page}>
     <Menu setError={setError} />
-    <Link className={modules["back-link"]} to="/servers">Назад к серверам</Link>
+    <UnderlineLink className={modules["back-link"]} to="/servers">Назад к серверам</UnderlineLink>
     <article className={modules.details}>
       <h1 className={modules.title}>{server.name}</h1>
       <div className={modules["status-row"]}>

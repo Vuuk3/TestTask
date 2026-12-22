@@ -92,31 +92,9 @@
 .more {
   grid-row: 3/4;
   width: fit-content;
-  position: relative;
   padding: 0;
   text-align: start;
   background: none;
   border: none;
   font-size: 16px;
-  color: var(--color-info);
-  text-decoration: none;
-}
-
-.more:after {
-  display: block;
-  position: absolute;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--color-info);
-  content: "";
-  transition: width var(--transition-duration);
-}
-
-.more:hover {
-  cursor: pointer;
-}
-
-.more:hover:after {
-  width: 100%;
 }
